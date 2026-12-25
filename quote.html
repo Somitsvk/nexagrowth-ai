@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a Quote | NexaGrowth AI</title>
+<meta name="description" content="Build an indicative project estimate for AI automation, digital growth, marketing analytics and website services with NexaGrowth AI.">
+<meta name="theme-color" content="#3978f6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.quote-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.quote-panel,.estimate-panel{padding:30px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 8px 30px #23396b08}
+.quote-fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.quote-fields .field.full{grid-column:1/-1}
+.quote-fields input,.quote-fields select,.quote-fields textarea{width:100%;padding:13px 14px;border:1px solid #dce2ef;border-radius:11px;background:#fff}
+.quote-fields input:focus,.quote-fields select:focus,.quote-fields textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #3978f61a}
+.estimate-panel{position:sticky;top:100px;background:linear-gradient(160deg,#f7f9ff,#fff)}
+.estimate-amount{font-size:clamp(2rem,4vw,2.8rem);font-weight:850;letter-spacing:-.05em;margin:8px 0;color:var(--navy)}
+.estimate-detail{padding:15px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.estimate-detail strong{color:var(--ink)}
+.quote-disclaimer{font-size:.82rem;color:var(--muted);margin-top:18px}
+@media(max-width:800px){.quote-layout{grid-template-columns:1fr}.estimate-panel{position:static}}
+@media(max-width:600px){.quote-fields{grid-template-columns:1fr}.quote-fields .field.full{grid-column:auto}.quote-panel,.estimate-panel{padding:22px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="container nav-wrap">
+  <a class="brand" href="index.html" aria-label="NexaGrowth AI home"><span class="brand-mark">N</span><span>NexaGrowth <span>AI</span></span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i></i></button>
+  <nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="quote.html" class="active">Get a Quote</a><a href="contact.html">Contact</a></nav>
+  <a class="nav-cta" href="contact.html">Book a discovery call <span>↗</span></a>
+ </div>
+</header>
+<main>
+<section class="page-hero"><div class="container"><span class="eyebrow">Project estimate</span><h1>Build your <span class="gradient-text">project estimate</span></h1><p>Choose what you need and get an instant indicative budget range. No commitment—just a useful starting point for your conversation.</p></div></section>
+<section class="section"><div class="container quote-layout">
+ <form class="quote-panel" id="quote-form">
+  <h2>Tell us about your project</h2><p style="color:var(--muted)">Select the options that best describe what you have in mind.</p>
+  <div class="quote-fields">
+   <div class="field full"><label for="service">What service do you need? *</label><select id="service" required><option value="automation">AI & Workflow Automation</option><option value="growth">Digital Growth / SEO / AEO / GEO</option><option value="analytics">AI Marketing & Analytics</option><option value="website">Website Development / Optimization</option><option value="multiple">Multiple Services / Combined Project</option></select></div>
+   <div class="field"><label for="scope">Project scope *</label><select id="scope" required><option value="basic">Basic — one focused task</option><option value="standard" selected>Standard — several connected tasks</option><option value="advanced">Advanced — complex / custom setup</option></select></div>
+   <div class="field"><label for="engagement">Engagement type *</label><select id="engagement" required><option value="one">One-time project</option><option value="monthly">Ongoing monthly support</option></select></div>
+   <div class="field"><label for="integrations">Integrations / tools</label><select id="integrations"><option value="few">1–2 tools</option><option value="some" selected>3–4 tools</option><option value="many">5+ tools / custom APIs</option></select></div>
+   <div class="field"><label for="timeline">Expected timeline</label><select id="timeline"><option>Flexible</option><option>Within 2–4 weeks</option><option>As soon as possible</option></select></div>
+   <div class="field"><label for="client-name">Your name</label><input id="client-name" placeholder="Full name" autocomplete="name"></div>
+   <div class="field"><label for="client-email">Email address</label><input id="client-email" type="email" placeholder="you@company.com" autocomplete="email"></div>
+   <div class="field full"><label for="details">Project details (optional)</label><textarea id="details" rows="4" placeholder="Briefly describe what you want to automate, improve or build."></textarea></div>
+  </div>
+  <p class="quote-disclaimer">Your selections are used in this browser to calculate an estimate. They are not saved or sent automatically.</p>
+ </form>
+ <aside class="estimate-panel" aria-live="polite">
+  <span class="eyebrow">Your estimated budget</span>
+  <div class="estimate-amount" id="estimate">₹15,000–₹25,000</div>
+  <p id="estimate-caption" style="color:var(--muted)">Indicative one-time project estimate</p>
+  <div class="estimate-detail"><strong>Selected service</strong><br><span id="selected-service">AI & Workflow Automation</span></div>
+  <div class="estimate-detail"><strong>Scope</strong><br><span id="selected-scope">Standard</span></div>
+  <div class="estimate-detail"><strong>Integrations</strong><br><span id="selected-integrations">3–4 tools</span></div>
+  <button class="btn" id="request-quote" type="button" style="width:100%;margin-top:18px">Request Final Quote ↗</button>
+  <a class="btn secondary" href="contact.html" style="width:100%;margin-top:10px">Book a Discovery Call</a>
+  <p class="quote-disclaimer">This is a preliminary estimate, not a binding quotation. Final pricing depends on requirements, integrations, access, testing, third-party costs and agreed deliverables. Applicable taxes may be additional.</p>
+ </aside>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid">
+ <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NexaGrowth <span>AI</span></span></a><p>Practical AI automation and digital growth systems that help ambitious businesses work smarter and grow with confidence.</p></div>
+ <div class="footer-col"><h4>Explore</h4><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="quote.html">Get a Quote</a></div>
+ <div class="footer-col"><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a></div>
+ <div class="footer-col"><h4>What we do</h4><a href="services.html#automation">AI automation</a><a href="services.html#growth">Digital growth</a><a href="services.html#analytics">AI marketing analytics</a></div>
+ </div><div class="footer-bottom"><span>© <span data-year></span> NexaGrowth AI. All rights reserved.</span><span>Built for smarter growth.</span></div></div></footer>
+<script src="assets/js/main.js" defer></script>
+<script>
+(() => {
+ const form=document.getElementById('quote-form');
+ const service=document.getElementById('service'),scope=document.getElementById('scope'),engagement=document.getElementById('engagement'),integrations=document.getElementById('integrations');
+ const labels={automation:'AI & Workflow Automation',growth:'Digital Growth / SEO / AEO / GEO',analytics:'AI Marketing & Analytics',website:'Website Development / Optimization',multiple:'Multiple Services / Combined Project'};
+ const base={automation:[7000,18000],growth:[6000,16000],analytics:[8000,20000],website:[10000,25000],multiple:[18000,40000]};
+ const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+ function update(){
+  let [low,high]=base[service.value];
+  const scopeFactor={basic:.65,standard:1,advanced:1.8}[scope.value];
+  const integrationFactor={few:1,some:1.15,many:1.4}[integrations.value];
+  low*=scopeFactor*integrationFactor;high*=scopeFactor*integrationFactor;
+  if(engagement.value==='monthly'){low=Math.max(5000,low*.22);high=Math.max(10000,high*.3);}
+  document.getElementById('estimate').textContent=fmt(low)+'–'+fmt(high);
+  document.getElementById('estimate-caption').textContent=engagement.value==='monthly'?'Indicative monthly support estimate':'Indicative one-time project estimate';
+  document.getElementById('selected-service').textContent=labels[service.value];
+  document.getElementById('selected-scope').textContent=scope.options[scope.selectedIndex].text.split(' — ')[0];
+  document.getElementById('selected-integrations').textContent=integrations.options[integrations.selectedIndex].text;
+ }
+ form.addEventListener('change',update);update();
+ document.getElementById('request-quote').addEventListener('click',()=>{
+  const name=document.getElementById('client-name').value.trim(),email=document.getElementById('client-email').value.trim();
+  const details=document.getElementById('details').value.trim();
+  const amount=document.getElementById('estimate').textContent;
+  const subject=encodeURIComponent('Final quotation request - NexaGrowth AI');
+  const body=encodeURIComponent('Name: '+(name||'Not provided')+'\nEmail: '+(email||'Not provided')+'\nService: '+labels[service.value]+'\nScope: '+scope.options[scope.selectedIndex].text+'\nEngagement: '+engagement.options[engagement.selectedIndex].text+'\nIntegrations: '+integrations.options[integrations.selectedIndex].text+'\nTimeline: '+document.getElementById('timeline').value+'\nEstimated budget: '+amount+'\nProject details: '+(details||'Not provided'));
+  window.location.href='mailto:hello@nexagrowthai.example?subject='+subject+'&body='+body;
+ });
+})();
+</script>
+</body></html>
